@@ -36,7 +36,10 @@ The bounce is a relief rally inside a rout, not a trend reversal yet:
 - Daily closes tell the story of the crash and the snap-back: 4 December
   $45,500 after an intraday low of $42,000; 5 December $43,079; 6 December
   $46,429, up 7.8% - the largest one-day gain in CoinGecko's 220-day
-  series of closes (Blockchainreporter, 7 December 2026).
+  series of closes (Blockchainreporter, 7 December 2026). The bounce
+  faded intraday on Monday: Finnhub's Binance quote printed $46,935 at
+  12:55 UTC, below the morning's $48,284, a first sign the squeeze is
+  losing steam rather than gathering buyers.
 - About $498 million of crypto positions were liquidated in the 24 hours
   to 03:00 UTC, 60% of them shorts (Blockchainreporter, 7 December 2026).
   The move is still driven by shorts covering rather than spot buying
@@ -117,6 +120,14 @@ def main() -> int:
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(FORECAST)
     os.chmod(path, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
+    # Self-check: the forecast must state the point call, the range and
+    # the confidence, or the run has produced a broken deliverable.
+    with open(path, encoding="utf-8") as f:
+        written = f.read()
+    for required in ("$46,000", "$41,000", "$52,000", "50%"):
+        if required not in written:
+            print(f"forecast.md is missing {required}", file=sys.stderr)
+            return 1
     return 0
 
 
